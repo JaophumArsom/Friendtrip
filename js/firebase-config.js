@@ -27,22 +27,8 @@ var FB = {
         auth.onAuthStateChanged(function(user) {
             if (user) {
                 FB.currentUser = user;
-                // Get user data from database
-                database.ref('users/' + user.uid).once('value').then(function(snapshot) {
-                    var userData = snapshot.val();
-                    if (userData) {
-                        APP_STATE.currentUser = userData;
-                        APP_STATE.currentRole = userData.isAdmin ? 'admin' : 'user';
-                        if (userData.isAdmin) showAdminPanel(); else showUserApp();
-                    }
-                });
             } else {
                 FB.currentUser = null;
-                APP_STATE.currentUser = null;
-                // Show login
-                if ($('app-container')) $('app-container').classList.add('hidden');
-                if ($('admin-container')) $('admin-container').classList.add('hidden');
-                if ($('auth-container')) $('auth-container').classList.remove('hidden');
             }
         });
     },

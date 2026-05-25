@@ -11,13 +11,6 @@ var DEFAULT_USERS = [
     { id: 1, name: 'Admin', email: 'admin@local', password: '1234', avatar: 'A', registeredAt: new Date().toISOString(), isAdmin: true }
 ];
 
-var DEFAULT_MEMBERS = [
-    { id: 2, name: 'Phum', email: 'phum@trip', password: 'phum01', avatar: 'P', registeredAt: new Date().toISOString() },
-    { id: 3, name: 'Kit', email: 'kit@trip', password: 'kit001', avatar: 'K', registeredAt: new Date().toISOString() },
-    { id: 4, name: 'Ploy', email: 'ploy@trip', password: 'ploy001', avatar: 'P', registeredAt: new Date().toISOString() },
-    { id: 5, name: 'Tum', email: 'tum@trip', password: 'tum001', avatar: 'T', registeredAt: new Date().toISOString() }
-];
-
 // ===== App State =====
 var APP_STATE = {
     currentUser: null,
@@ -133,8 +126,7 @@ function safe(el, event, handler) { if (el) el.addEventListener(event, handler);
 
 function ensureDefaultUsers() {
     if (!APP_STATE.users || !Array.isArray(APP_STATE.users) || APP_STATE.users.length === 0) {
-        var allDefaults = DEFAULT_USERS.concat(DEFAULT_MEMBERS);
-        APP_STATE.users = allDefaults.map(function(u) { return Object.assign({}, u); });
+        APP_STATE.users = DEFAULT_USERS.map(function(u) { return Object.assign({}, u); });
         save();
     }
     var hasAdmin = APP_STATE.users.some(function(u) { return u.isAdmin && u.email === 'admin@local'; });
@@ -226,12 +218,18 @@ function handleAdminLogin(ev) {
 function handleLogout() {
     APP_STATE.currentUser = null; APP_STATE.currentRole = 'user'; APP_STATE.isAdminCodeLogin = false;
     localStorage.removeItem('tripCurrentUser'); localStorage.removeItem('tripCurrentRole');
+    // Firebase logout
+    if (typeof FB !== 'undefined' && FB.logout) {
+        FB.logout().catch(function() {});
+    }
     toast('ออกจากระบบแล้ว');
     if ($('app-container')) $('app-container').classList.add('hidden');
     if ($('admin-container')) $('admin-container').classList.add('hidden');
     if ($('auth-container')) $('auth-container').classList.remove('hidden');
     if ($('login-form')) $('login-form').classList.remove('hidden');
     if ($('admin-login-form')) $('admin-login-form').classList.add('hidden');
+    if ($('login-name')) $('login-name').value = '';
+    if ($('login-password')) $('login-password').value = '';
 }
 
 function checkAuthState() {
@@ -250,6 +248,10 @@ function checkAuthState() {
         } catch(err) { }
         localStorage.removeItem('tripCurrentUser'); localStorage.removeItem('tripCurrentRole');
     }
+    // If no local session, show login (don't auto-login from Firebase)
+    if ($('app-container')) $('app-container').classList.add('hidden');
+    if ($('admin-container')) $('admin-container').classList.add('hidden');
+    if ($('auth-container')) $('auth-container').classList.remove('hidden');
 }
 
 // ===== Navigation =====
