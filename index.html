@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพื่อนไปเที่ยว — ออมเงินไปเที่ยวด้วยกัน</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ==================== AUTH (LOGIN) ==================== -->
+<div id="auth-container" class="auth-container">
+    <!-- Background slideshow -->
+    <div class="bg-slideshow">
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1920')"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=1920')"></div>
+    </div>
+    <div class="auth-overlay"></div>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo-emoji">🚀</div>
+            <h1 class="site-title">ไปแอ่วกัน</h1>
+            <p class="site-sub">ระบบออมเงินและเก็บรูป By Phum</p>
+        </div>
+
+        <!-- User Login -->
+        <form id="login-form" class="auth-form">
+            <p class="login-label">เข้าสู่ระบบด้วยชื่อและรหัสผ่าน</p>
+            <div class="form-group">
+                <input type="text" id="login-name" required placeholder="👤 ชื่อของคุณ...">
+            </div>
+            <div class="form-group">
+                <input type="password" id="login-password" required placeholder="🔒 รหัสผ่าน...">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-login">
+                <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+            </button>
+            <p class="auth-switch admin-link">
+                <a href="#" id="show-admin-login"><i class="fas fa-shield-alt"></i> เข้าสู่ระบบผู้ดูแล</a>
+            </p>
+        </form>
+
+        <!-- Admin Login -->
+        <form id="admin-login-form" class="auth-form hidden">
+            <div class="admin-login-badge"><i class="fas fa-shield-alt"></i> เข้าสู่ระบบผู้ดูแลระบบ</div>
+            <div class="form-group">
+                <label for="admin-code"><i class="fas fa-key"></i> รหัส Admin</label>
+                <input type="password" id="admin-code" required placeholder="กรอกรหัส Admin">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-admin"><i class="fas fa-shield-alt"></i> เข้าสู่ระบบ Admin</button>
+            <p class="auth-switch"><a href="#" id="show-login-from-admin"><i class="fas fa-arrow-left"></i> กลับหน้าเข้าสู่ระบบ</a></p>
+        </form>
+
+        <div class="footer-text">🌴 ไปเที่ยวกานนนน 🌴</div>
+    </div>
+</div>
+
+<!-- ==================== USER APP ==================== -->
+<div id="app-container" class="app-container hidden">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">🚀</span>
+            <span class="nav-title">ไปแอ่วกัน</span>
+        </div>
+        <div class="nav-actions">
+            <div class="user-menu">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span id="user-name-display">User</span>
+                <button id="goto-settings" class="btn btn-icon" title="ตั้งค่า"><i class="fas fa-cog"></i></button>
+                <button id="logout-btn" class="btn btn-outline btn-sm"><i class="fas fa-sign-out-alt"></i> ออก</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+
+        <!-- HOME -->
+        <section id="home-section" class="section active">
+            <div class="welcome-banner">
+                <div class="welcome-bg"></div>
+                <div class="welcome-content">
+                    <div class="welcome-emoji">👋</div>
+                    <h2>สวัสดี <span id="welcome-name">เพื่อน</span>!</h2>
+                    <p>มาออมเงินไปเที่ยวด้วยกันเถอะ!</p>
+                </div>
+            </div>
+            <div class="action-cards">
+                <div class="action-card" id="goto-savings">
+                    <div action-icon action-icon-pink>💸</div>
+                    <h3>โอนเงินออม</h3>
+                    <p>แนบสลิปโอนเงินเข้ากองทุน</p>
+                    <span class="action-stat">ยอดอนุมัติ: <strong id="total-savings">฿0</strong></span>
+                </div>
+                <div class="action-card" id="goto-gallery">
+                    <div action-icon action-icon-purple>📸</div>
+                    <h3>อัพโหลดรูป</h3>
+                    <p>แชร์รูปภาพความทรงจำ</p>
+                    <span class="action-stat">รูปทั้งหมด: <strong id="total-photos">0</strong> รูป</span>
+                </div>
+                <div class="action-card" id="goto-calendar">
+                    <div action-icon action-icon-blue>📅</div>
+                    <h3>ปฏิทินเก็บเงิน</h3>
+                    <p>ดูประวัติการเก็บเงินทั้งหมด</p>
+                    <span class="action-stat">หนี้สะสม/สถานะ</span>
+                </div>
+                <div class="action-card" id="goto-settings-card">
+                    <div action-icon action-icon-gold>⚙️</div>
+                    <h3>ตั้งค่าบัญชี</h3>
+                    <p>แก้ไขข้อมูลส่วนตัว</p>
+                    <span class="action-stat">ชื่อ, อีเมล, รหัสผ่าน</span>
+                </div>
+            </div>
+            <div id="admin-quick-access" class="admin-quick-access hidden" style="margin-top:25px;">
+                <div class="admin-access-card" id="goto-admin-dashboard">
+                    <div class="admin-access-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="admin-access-text"><h4>แผงควบคุม Admin</h4><p>ตรวจสอบสลิป <span id="pending-count-badge">0</span> รายการรอ</p></div>
+                    <i class="fas fa-chevron-right admin-arrow"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAVINGS -->
+        <section id="savings-section" class="section">
+            <div class="section-header"><h2><i class="fas fa-piggy-bank"></i> กองทุนท่องเที่ยว</h2></div>
+            <div class="bank-info-wrapper">
+                <div class="bank-info-card">
+                    <div class="bank-card-header">
+                        <div class="bank-icon"><i class="fas fa-university"></i></div>
+                        <div class="bank-card-title"><h3>บัญชีรับโอนเงินออม</h3><p>กรุณาโอนเงินเข้าบัญชีด้านล่างนี้</p></div>
+                    </div>
+                    <div class="bank-details">
+                        <div class="bank-detail-item"><span class="bank-label">ธนาคาร</span><span class="bank-value" id="display-bank-name">ธนาคารกรุงเทพ</span></div>
+                        <div class="bank-detail-item"><span class="bank-label">เลขบัญชี</span>
+                            <div class="bank-value-with-copy"><span class="bank-value" id="display-bank-number">123-4-56789-0</span><button class="btn-copy" onclick="navigator.clipboard.writeText(APP_STATE.bankInfo.accountNumber).then(function(){toast('คัดลอกเลขบัญชีแล้ว!');})" title="คัดลอก"><i class="fas fa-copy"></i></button></div>
+                        </div>
+                        <div class="bank-detail-item"><span class="bank-label">ชื่อบัญชี</span><span class="bank-value" id="display-bank-account">นายสมชาย มหาสุข</span></div>
+                    </div>
+                    <div id="qr-display-area" class="qr-display-area hidden">
+                        <p class="qr-label">สแกน QR เพื่อโอนเงิน</p>
+                        <img id="qr-code-img" src="" alt="QR Code" class="qr-code-img">
+                    </div>
+                </div>
+            </div>
+            <div class="savings-overview">
+                <div class="savings-card main">
+                    <div class="savings-label">ยอดรวมที่อนุมัติแล้ว</div>
+                    <div class="savings-amount" id="savings-total">฿0.00</div>
+                    <div class="savings-goal">
+                        <div class="goal-info"><span>เป้าหมาย: <strong id="goal-amount">฿50,000</strong></span><span id="goal-percent">0%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="my-status-card">
+                <h3><i class="fas fa-user-check"></i> สถานะของฉัน</h3>
+                <div class="status-stats">
+                    <div class="status-stat approved"><div class="stat-number" id="my-approved">0</div><div class="stat-label">อนุมัติ</div><div class="stat-amount" id="my-approved-amount">฿0</div></div>
+                    <div class="status-stat pending"><div class="stat-number" id="my-pending">0</div><div class="stat-label">รอตรวจ</div><div class="stat-amount" id="my-pending-amount">฿0</div></div>
+                    <div class="status-stat rejected"><div class="stat-number" id="my-rejected">0</div><div class="stat-label">ไม่ผ่าน</div></div>
+                </div>
+            </div>
+            <div class="add-savings-card">
+                <h3><i class="fas fa-receipt"></i> แนบสลิปโอนเงิน</h3>
+                <form id="slip-form">
+                    <div class="form-group"><label for="slip-name">ชื่อผู้โอน</label><input type="text" id="slip-name" required placeholder="กรอกชื่อที่โอนเงิน"></div>
+                    <div class="form-group"><label>สลิปโอนเงิน</label>
+                        <div class="file-upload-area" id="slip-drop-zone"><i class="fas fa-receipt"></i><p>ลากสลิปมาวางที่นี่ หรือคลิกเพื่อเลือก</p><input type="file" id="slip-upload" accept="image/*" hidden></div>
+                        <div id="slip-preview-container" class="preview-container hidden"><img id="slip-preview" alt="Preview"></div>
+                    </div>
+                    <div class="form-group"><label for="slip-date">วันที่โอนเงิน</label><input type="date" id="slip-date" required></div>
+                    <div class="form-group"><label for="slip-note">หมายเหตุ (ถ้ามี)</label><input type="text" id="slip-note" placeholder="เช่น ออมสัปดาห์ที่ 1"></div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> ส่งสลิปเพื่อตรวจสอบ</button>
+                </form>
+            </div>
+            <div class="savings-history"><h3><i class="fas fa-history"></i> สลิปของฉัน</h3><div class="history-list" id="my-slips-list"></div></div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery-section" class="section">
+            <div class="section-header"><h2><i class="fas fa-images"></i> แกลเลอรี่รูปภาพ</h2></div>
+            <div class="upload-card">
+                <h3><i class="fas fa-cloud-upload-alt"></i> อัพโหลดรูปใหม่</h3>
+                <form id="upload-form">
+                    <div class="form-group"><label>เลือกรูปภาพ</label>
+                        <div class="file-upload-area" id="photo-drop-zone"><i class="fas fa-image"></i><p>ลากรูปมาวางที่นี่ หรือคลิกเพื่อเลือก</p><input type="file" id="photo-upload" accept="image/*" hidden></div>
+                        <div id="photo-preview-container" class="preview-container hidden"><img id="photo-preview" alt="Preview"></div>
+                    </div>
+                    <div class="form-group"><label for="photo-caption">คำบรรยาย</label><input type="text" id="photo-caption" placeholder="บรรยายรูปภาพนี้..."></div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> อัพโหลดรูป</button>
+                </form>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+
+            <!-- Uploads folder section -->
+            <div class="uploads-folder" style="margin-top:24px;">
+                <div class="uploads-header">
+                    <h3><i class="fas fa-folder-open"></i> คลังรูปภาพ (Uploads)</h3>
+                    <p class="uploads-sub">รูปทั้งหมดที่อัพโหลดจะถูกดาวน์โหลดไปโฟลเดอร์ Downloads ของคุณโดยอัตโนมัติ</p>
+                </div>
+                <div id="uploads-list" class="uploads-list"></div>
+            </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section id="calendar-section" class="section">
+            <div class="section-header"><h2><i class="fas fa-calendar-alt"></i> ปฏิทินเก็บเงิน</h2></div>
+            <div id="debt-banner" class="debt-banner">
+                <div class="debt-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <div class="debt-info">
+                    <div class="debt-label" id="debt-banner-label">หนี้สะสมทั้งหมด</div>
+                    <div class="debt-amount" id="debt-banner-amount">฿0</div>
+                    <div class="debt-sub" id="debt-banner-sub">คำนวณวันละ ฿10 ตั้งแต่ 1 มิถุนายน 2569 ถึง 1 มีนาคม 2573</div>
+                </div>
+            </div>
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <button class="btn btn-icon btn-sm" id="cal-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="calendar-month-year" id="cal-month-year"></div>
+                    <button class="btn btn-icon btn-sm" id="cal-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div>
+                <div class="calendar-days" id="cal-days"></div>
+            </div>
+            <button class="btn btn-primary" id="prepay-btn" style="margin-bottom:18px;"><i class="fas fa-calendar-plus"></i> จ่ายล่วงหน้า</button>
+            <div class="cal-legend">
+                <div class="cal-legend-item"><span class="cal-dot paid"></span> จ่ายแล้ว</div>
+                <div class="cal-legend-item"><span class="cal-dot unpaid"></span> ยังไม่จ่าย</div>
+                <div class="cal-legend-item"><span class="cal-dot today"></span> วันนี้</div>
+            </div>
+            <div class="cal-detail-card" id="cal-detail-card">
+                <div class="cal-detail-header"><h3><i class="fas fa-list-ul"></i> รายการวันที่ <span id="cal-detail-date"></span> <span id="cal-detail-debt" class="cal-detail-debt"></span></h3></div>
+                <div class="cal-detail-list" id="cal-detail-list"></div>
+            </div>
+            <div class="cal-month-summary">
+                <h3><i class="fas fa-chart-bar"></i> สรุปเดือนนี้</h3>
+                <div class="cal-summary-grid">
+                    <div class="cal-summary-item"><div class="cal-summary-label">หนี้สะสมเดือนนี้</div><div class="cal-summary-value debt" id="cal-month-debt">฿0</div></div>
+                    <div class="cal-summary-item"><div class="cal-summary-label">จ่ายแล้ว</div><div class="cal-summary-value paid" id="cal-month-paid">฿0</div></div>
+                    <div class="cal-summary-item"><div class="cal-summary-label">เหลือต้องจ่าย</div><div class="cal-summary-value" id="cal-month-remaining">฿0</div></div>
+                    <div class="cal-summary-item"><div class="cal-summary-label">จำนวนสลิป</div><div class="cal-summary-value" id="cal-month-count">0</div></div>
+                </div>
+            </div>
+            <div class="cal-total-summary">
+                <h3><i class="fas fa-wallet"></i> สรุปทั้งหมด</h3>
+                <div class="total-grid">
+                    <div class="total-item grand"><div class="total-label">หนี้สะสมรวม</div><div class="total-value" id="cal-total-debt">฿0</div><div class="total-sub" id="cal-total-debt-days">0 วัน × ฿10</div></div>
+                    <div class="total-item"><div class="total-label">จ่ายแล้ว</div><div class="total-value paid" id="cal-total-paid">฿0</div></div>
+                    <div class="total-item"><div class="total-label">ยังไม่จ่าย</div><div class="total-value debt" id="cal-total-unpaid">฿0</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings-section" class="section">
+            <div class="section-header"><h2><i class="fas fa-user-cog"></i> ตั้งค่าบัญชี</h2></div>
+            <div class="settings-card">
+                <div class="settings-profile">
+                    <div class="settings-avatar" id="settings-avatar">U</div>
+                    <div class="settings-info"><h3 id="settings-name">User</h3><p id="settings-email">email@example.com</p></div>
+                </div>
+                <div class="settings-divider"></div>
+                <form id="settings-form">
+                    <div class="form-group"><label for="settings-new-name"><i class="fas fa-user"></i> ชื่อเล่นใหม่</label><input type="text" id="settings-new-name" placeholder="ชื่อเล่นใหม่ (ว่าง = ไม่เปลี่ยน)"></div>
+                    <div class="form-group"><label for="settings-new-email"><i class="fas fa-envelope"></i> อีเมลใหม่</label><input type="email" id="settings-new-email" placeholder="อีเมลใหม่ (ว่าง = ไม่เปลี่ยน)"></div>
+                    <div class="form-group"><label for="settings-new-password"><i class="fas fa-lock"></i> รหัสผ่านใหม่</label><input type="password" id="settings-new-password" placeholder="รหัสผ่านใหม่ (ว่าง = ไม่เปลี่ยน)"></div>
+                    <div class="form-group"><label for="settings-confirm-password"><i class="fas fa-lock"></i> ยืนยันรหัสผ่านใหม่</label><input type="password" id="settings-confirm-password" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง"></div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> บันทึกการเปลี่ยนแปลง</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-item active" data-section="home"><i class="fas fa-home"></i><span>หน้าแรก</span></button>
+        <button class="nav-item" data-section="savings"><i class="fas fa-piggy-bank"></i><span>โอนเงิน</span></button>
+        <button class="nav-item" data-section="gallery"><i class="fas fa-images"></i><span>รูปภาพ</span></button>
+        <button class="nav-item" data-section="calendar"><i class="fas fa-calendar-alt"></i><span>ปฏิทิน</span></button>
+        <button class="nav-item" id="nav-admin-btn" data-section="admin" style="display:none;"><i class="fas fa-shield-alt"></i><span>Admin</span></button>
+    </nav>
+</div>
+
+<!-- ==================== ADMIN ==================== -->
+<div id="admin-container" class="admin-container hidden">
+    <nav class="navbar admin-navbar">
+        <div class="nav-brand"><span class="nav-logo">🛡️</span><span class="nav-title">Admin Dashboard</span></div>
+        <div class="nav-actions">
+            <button id="admin-back-btn" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> กลับ</button>
+            <button id="admin-logout-btn" class="btn btn-outline btn-sm"><i class="fas fa-sign-out-alt"></i> ออก</button>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="admin-stats">
+            <div class="admin-stat-card pending"><div class="admin-stat-icon"><i class="fas fa-clock"></i></div><div class="admin-stat-info"><div class="admin-stat-number" id="admin-pending-count">0</div><div class="admin-stat-label">รอตรวจสอบ</div></div></div>
+            <div class="admin-stat-card approved"><div class="admin-stat-icon"><i class="fas fa-check-circle"></i></div><div class="admin-stat-info"><div class="admin-stat-number" id="admin-approved-count">0</div><div class="admin-stat-label">อนุมัติแล้ว</div><div class="admin-stat-amount" id="admin-approved-total">฿0</div></div></div>
+            <div class="admin-stat-card rejected"><div class="admin-stat-icon"><i class="fas fa-times-circle"></i></div><div class="admin-stat-info"><div class="admin-stat-number" id="admin-rejected-count">0</div><div class="admin-stat-label">ไม่ผ่าน</div></div></div>
+            <div class="admin-stat-card members"><div class="admin-stat-icon"><i class="fas fa-users"></i></div><div class="admin-stat-info"><div class="admin-stat-number" id="admin-member-count">0</div><div class="admin-stat-label">สมาชิก</div></div></div>
+        </div>
+
+        <!-- QR Code Management -->
+        <div class="admin-settings-card">
+            <div class="admin-settings-header"><h3><i class="fas fa-qrcode"></i> ตั้งค่า QR Code รับเงิน</h3></div>
+            <div class="qr-admin-section">
+                <div id="qr-current-area" class="qr-current-area hidden"><p class="qr-label">QR Code ปัจจุบัน:</p><img id="qr-current-img" src="" alt="Current QR" class="qr-code-img"><button class="btn btn-sm btn-danger" id="qr-delete-btn" style="margin-top:10px;"><i class="fas fa-trash"></i> ลบ QR Code</button></div>
+                <div id="qr-upload-area">
+                    <div class="form-group"><label>อัพโหลด QR Code</label><div class="file-upload-area" id="qr-drop-zone"><i class="fas fa-qrcode"></i><p>ลากรูป QR มาวางที่นี่ หรือคลิกเพื่อเลือก</p><input type="file" id="qr-upload" accept="image/*" hidden></div><div id="qr-preview-container" class="preview-container hidden"><img id="qr-preview" alt="QR Preview"></div></div>
+                    <button class="btn btn-primary btn-sm" id="qr-save-btn" style="margin-top:10px;"><i class="fas fa-save"></i> บันทึก QR Code</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Management -->
+        <div class="admin-settings-card">
+            <div class="admin-settings-header">
+                <h3><i class="fas fa-users-cog"></i> จัดการสมาชิก</h3>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-sm btn-primary" id="add-member-btn"><i class="fas fa-user-plus"></i> เพิ่มสมาชิก</button>
+                    <button class="btn btn-sm btn-danger" id="clear-data-btn"><i class="fas fa-trash"></i> ล้างข้อมูล</button>
+                    <button class="btn btn-sm btn-secondary" id="export-json-btn"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            <div id="members-list-display" class="members-list-display"></div>
+        </div>
+
+        <!-- Bank Account -->
+        <div class="admin-settings-card">
+            <div class="admin-settings-header"><h3><i class="fas fa-university"></i> ตั้งค่าบัญชีธนาคาร</h3><button class="btn btn-sm btn-outline" id="toggle-bank-edit"><i class="fas fa-edit"></i> แก้ไข</button></div>
+            <div id="bank-display-view">
+                <div class="bank-display-row"><span class="bank-display-label">ธนาคาร:</span><span id="bank-display-name">ธนาคารกรุงเทพ</span></div>
+                <div class="bank-display-row"><span class="bank-display-label">เลขบัญชี:</span><span id="bank-display-number">123-4-56789-0</span></div>
+                <div class="bank-display-row"><span class="bank-display-label">ชื่อบัญชี:</span><span id="bank-display-account">นายสมชาย มหาสุข</span></div>
+            </div>
+            <form id="bank-edit-form" class="hidden">
+                <div class="form-row"><div class="form-group"><label for="edit-bank-name">ชื่อธนาคาร</label><input type="text" id="edit-bank-name" required></div><div class="form-group"><label for="edit-bank-number">เลขบัญชี</label><input type="text" id="edit-bank-number" required></div></div>
+                <div class="form-group"><label for="edit-bank-account">ชื่อบัญชี</label><input type="text" id="edit-bank-account" required></div>
+                <div style="display:flex;gap:10px;"><button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> บันทึก</button><button type="button" class="btn btn-outline btn-sm" id="cancel-bank-edit">ยกเลิก</button></div>
+            </form>
+        </div>
+
+        <!-- Slip Review Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-filter="pending"><i class="fas fa-clock"></i> รอตรวจสอบ <span class="tab-badge" id="tab-badge-pending">0</span></button>
+            <button class="admin-tab" data-filter="approved"><i class="fas fa-check-circle"></i> อนุมัติแล้ว</button>
+            <button class="admin-tab" data-filter="rejected"><i class="fas fa-times-circle"></i> ไม่ผ่าน</button>
+            <button class="admin-tab" data-filter="all"><i class="fas fa-list"></i> ทั้งหมด</button>
+        </div>
+        <div class="admin-members-summary"><h3><i class="fas fa-users"></i> สรุปยอดรายคน</h3><div class="members-summary-list" id="members-summary-list"></div></div>
+        <div class="admin-slips-list" id="admin-slips-list"></div>
+    </main>
+</div>
+
+<!-- ==================== PREPAY MODAL ==================== -->
+<div id="prepay-modal" class="modal hidden">
+    <div class="modal-content" style="max-width:440px;">
+        <button class="modal-close" id="prepay-modal-close">&times;</button>
+        <div style="color:white;padding:24px 28px;">
+            <h3 style="margin-bottom:6px;font-size:20px;"><i class="fas fa-calendar-plus" style="color:var(--gold);margin-right:8px;"></i>จ่ายล่วงหน้า</h3>
+            <p style="opacity:.6;font-size:13px;margin-bottom:20px;">เลือกวันที่ต้องการจ่ายล่วงหน้า (1 มิถุนายน 2569 – 1 มีนาคม 2573)</p>
+            <form id="prepay-form">
+                <div class="form-group"><label for="prepay-date-start">จากวันที่</label><input type="date" id="prepay-date-start" required></div>
+                <div class="form-group"><label for="prepay-date-end">ถึงวันที่</label><input type="date" id="prepay-date-end" required></div>
+                <div class="form-group"><label>สลิปโอนเงิน</label>
+                    <div class="file-upload-area" id="prepay-drop-zone" style="padding:20px;"><i class="fas fa-receipt"></i><p>ลากสลิปมาวางที่นี่ หรือคลิกเพื่อเลือก</p><input type="file" id="prepay-upload" accept="image/*" hidden></div>
+                    <div id="prepay-preview-container" class="preview-container hidden"><img id="prepay-preview" alt="Preview"></div>
+                </div>
+                <div class="form-group"><label for="prepay-note">หมายเหตุ (ถ้ามี)</label><input type="text" id="prepay-note" placeholder="เช่น จ่ายล่วงหน้า 3 เดือน"></div>
+                <div class="prepay-summary" id="prepay-summary" style="margin-bottom:16px;"></div>
+                <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> ส่งสลิปจ่ายล่วงหน้า</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+<div id="image-modal" class="modal hidden"><div class="modal-content"><button class="modal-close" id="image-modal-close">&times;</button><img id="modal-image" src="" alt=""><div class="modal-caption" id="image-modal-caption"></div></div></div>
+
+<div id="slip-modal" class="modal hidden">
+    <div class="modal-content slip-review-content">
+        <button class="modal-close" id="slip-modal-close">&times;</button>
+        <div class="slip-review-container">
+            <div class="slip-review-image"><img id="slip-review-img" src="" alt="Slip"></div>
+            <div class="slip-review-info">
+                <div class="slip-review-item"><span class="review-label">ผู้ส่ง:</span><span id="slip-review-name"></span></div>
+                <div class="slip-review-item"><span class="review-label">จำนวนเงิน:</span><span id="slip-review-amount" class="amount-highlight"></span></div>
+                <div class="slip-review-item"><span class="review-label">วันที่โอน:</span><span id="slip-review-date"></span></div>
+                <div class="slip-review-item"><span class="review-label">หมายเหตุ:</span><span id="slip-review-note"></span></div>
+                <div class="slip-review-item"><span class="review-label">สถานะ:</span><span id="slip-review-status"></span></div>
+                <div class="slip-review-item hidden" id="slip-review-reason-row"><span class="review-label">เหตุผล:</span><span id="slip-review-reason" class="reason-text"></span></div>
+                <div id="slip-review-actions" class="slip-review-actions hidden">
+                    <div class="form-group"><label for="reject-reason">เหตุผลที่ไม่ผ่าน:</label>
+                        <select id="reject-reason"><option value="">-- เลือก --</option><option value="สลิปไม่ชัด">สลิปไม่ชัด</option><option value="จำนวนไม่ตรง">จำนวนไม่ตรง</option><option value="บัญชีไม่ถูกต้อง">บัญชีไม่ถูกต้อง</option><option value="สลิปธนาคารอื่น">สลิปธนาคารอื่น</option><option value="โอนซ้ำ">โอนซ้ำ</option><option value="อื่นๆ">อื่นๆ</option></select>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:15px;">
+                        <button class="btn btn-sm" id="btn-reject-slip" style="background:var(--danger);color:white;"><i class="fas fa-times"></i> ไม่ผ่าน</button>
+                        <button class="btn btn-sm" id="btn-approve-slip" style="background:var(--success);color:white;"><i class="fas fa-check"></i> อนุมัติ</button>
+                    </div>
+                </div>
+                <button class="btn btn-sm hidden" id="btn-delete-slip" style="margin-top:12px;background:var(--danger);color:white;width:100%;"><i class="fas fa-trash-alt"></i> ลบสลิปนี้</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="delete-modal" class="modal hidden">
+    <div class="modal-content" style="max-width:360px;text-align:center;">
+        <div style="color:white;padding:20px;">
+            <i class="fas fa-trash-alt" style="font-size:48px;color:var(--danger);margin-bottom:15px;display:block;"></i>
+            <h3 style="margin-bottom:10px;">ลบรูปภาพ?</h3>
+            <p style="opacity:.7;font-size:14px;margin-bottom:20px;">รูปภาพจะถูกลบอย่างถาวร</p>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn btn-outline" id="cancel" style="border-color:rgba(255,255,255,.3);color:white;">ยกเลิก</button>
+                <button class="btn btn-sm" id="confirm" style="background:var(--danger);color:white;"><i class="fas fa-trash"></i> ลบ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="delete-user-modal" class="modal hidden">
+    <div class="modal-content" style="max-width:380px;text-align:center;">
+        <div style="color:white;padding:20px;">
+            <i class="fas fa-user-times" style="font-size:48px;color:var(--danger);margin-bottom:15px;display:block;"></i>
+            <h3 style="margin-bottom:10px;">ลบสมาชิก?</h3>
+            <p style="opacity:.7;font-size:14px;margin-bottom:8px;">สมาชิก <strong id="delete-user-name" style="color:var(--danger);">-</strong> จะถูกลบอย่างถาวร</p>
+            <p style="opacity:.5;font-size:12px;margin-bottom:20px;">รวมถึงสลิปและข้อมูลทั้งหมดของสมาชิกคนนี้</p>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn btn-outline" id="delete-user-cancel" style="border-color:rgba(255,255,255,.3);color:white;">ยกเลิก</button>
+                <button class="btn btn-sm" id="delete-user-confirm" style="background:var(--danger);color:white;"><i class="fas fa-trash"></i> ลบสมาชิก</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="edit-member-modal" class="modal hidden">
+    <div class="modal-content" style="max-width:420px;">
+        <button class="modal-close" id="edit-member-close">&times;</button>
+        <div style="color:white;padding:20px;">
+            <h3 style="margin-bottom:20px;"><i class="fas fa-user-edit"></i> แก้ไขข้อมูลสมาชิก</h3>
+            <form id="edit-member-form">
+                <input type="hidden" id="edit-member-id">
+                <div class="form-group"><label for="edit-member-name">ชื่อเล่น</label><input type="text" id="edit-member-name" readonly style="opacity:.7;"></div>
+                <div class="form-group"><label for="edit-member-email">อีเมล</label><input type="email" id="edit-member-email" required></div>
+                <div class="form-group"><label for="edit-member-password">รหัสผ่านใหม่</label><input type="password" id="edit-member-password" placeholder="ว่าง = ไม่เปลี่ยน"></div>
+                <div style="display:flex;gap:10px;margin-top:15px;">
+                    <button type="button" class="btn btn-outline" id="edit-member-cancel" style="border-color:rgba(255,255,255,.3);color:white;">ยกเลิก</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> บันทึก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Member Modal -->
+<div id="add-member-modal" class="modal hidden">
+    <div class="modal-content" style="max-width:420px;">
+        <button class="modal-close" id="add-member-close">&times;</button>
+        <div style="padding:28px;">
+            <h3 style="margin-bottom:20px;color:var(--text);"><i class="fas fa-user-plus" style="color:var(--primary);"></i> เพิ่มสมาชิกใหม่</h3>
+            <form id="add-member-form">
+                <div class="form-group"><label for="add-member-name">ชื่อเล่น</label><input type="text" id="add-member-name" required placeholder="เช่น Phum"></div>
+                <div class="form-group"><label for="add-member-email">อีเมล (ถ้ามี)</label><input type="email" id="add-member-email" placeholder="เช่น phum@email.com"></div>
+                <div class="form-group"><label for="add-member-password">รหัสผ่าน</label><input type="password" id="add-member-password" required placeholder="รหัสผ่านสำหรับเข้าสู่ระบบ"></div>
+                <div style="display:flex;gap:10px;margin-top:15px;">
+                    <button type="button" class="btn btn-outline" id="add-member-cancel">ยกเลิก</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> เพิ่มสมาชิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+<!-- App Scripts -->
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
